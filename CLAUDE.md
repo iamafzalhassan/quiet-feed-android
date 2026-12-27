@@ -5,10 +5,9 @@ and without subscribing. It reads YouTube's public RSS feeds, so there is no API
 key, no YouTube Data API and no sign-in. Native Kotlin, Jetpack Compose
 (Material 3), Room, WorkManager, OkHttp and `XmlPullParser`.
 
-Full specification: `QUIETFEED-SPEC.md`, kept outside the repo at
-`C:\Users\AfzalHassan\Desktop\QUIETFEED-SPEC.md`. It is the single source of
-truth, except where the **Decisions** section below overrides it. Every
-decision is recorded in this file, not in separate notes.
+This file is the single source of truth. Every decision is recorded here, not in
+separate notes. The original specification is no longer kept; mentions of "the
+spec" below are historical.
 
 QuietFeed is a personal project. It is never published, so the
 `com.example.quietfeed` package and application id stay as they are.
