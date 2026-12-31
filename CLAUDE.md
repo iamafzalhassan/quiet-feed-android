@@ -706,6 +706,8 @@ with the Dart original.
   line width limit. A call opens up, with one argument per line, only when an
   argument is a lambda with a multi-line body.
 - Trailing commas only on the lists that open up.
+- **Do not run ktlint or the IDE's Reformat Code.** Either can split the long
+  lines again. Indent with 4 spaces by hand.
 
 ## 6. Compose arguments
 
@@ -848,49 +850,7 @@ sealed interface SyncEvent {
     data class Succeeded(val at: Instant) : SyncEvent
 }
 
-class KitchenSink(
-    val isEnabled: Boolean,
-    val isVisible: Boolean,
-    val flagOverride: Boolean?,
-    val separator: Char,
-    val ratio: Double,
-    val threshold: Double?,
-    val scale: Float,
-    val retries: Int,
-    val timeoutMs: Long,
-    val label: String,
-    val name: String,
-    val nickname: String?,
-    val revision: UInt,
-    val rawBytes: Array<Byte>,
-    val ids: Iterable<Int>,
-    val counts: List<Int>,
-    val tags: List<String>,
-    val optionalTags: List<String>?,
-    val members: List<UserId>,
-    val scores: Map<String, Int>,
-    val overrides: MutableList<String>,
-    val cache: MutableMap<String, ByteArray>,
-    val seen: MutableSet<UserId>,
-    val stream: Sequence<Int>,
-    val unique: Set<String>,
-    val onIdle: () -> Unit,
-    val onCount: (Int) -> Unit,
-    val onRetry: ((Int) -> Unit)?,
-    val onValidate: (String) -> Boolean,
-    val payload: Any,
-    val extra: Any?,
-    val amount: BigDecimal,
-    val accent: Color,
-    val gutter: Dp,
-    val ttl: Duration,
-    val events: Flow<Int>,
-    val collector: FlowCollector<Int>,
-    val createdAt: Instant,
-    val status: SyncState,
-    val bodyStyle: TextStyle,
-    val owner: UserId,
-) {
+class KitchenSink(val isEnabled: Boolean, val isVisible: Boolean, val flagOverride: Boolean?, val separator: Char, val ratio: Double, val threshold: Double?, val scale: Float, val retries: Int, val timeoutMs: Long, val label: String, val name: String, val nickname: String?, val revision: UInt, val rawBytes: Array<Byte>, val ids: Iterable<Int>, val counts: List<Int>, val tags: List<String>, val optionalTags: List<String>?, val members: List<UserId>, val scores: Map<String, Int>, val overrides: MutableList<String>, val cache: MutableMap<String, ByteArray>, val seen: MutableSet<UserId>, val stream: Sequence<Int>, val unique: Set<String>, val onIdle: () -> Unit, val onCount: (Int) -> Unit, val onRetry: ((Int) -> Unit)?, val onValidate: (String) -> Boolean, val payload: Any, val extra: Any?, val amount: BigDecimal, val accent: Color, val gutter: Dp, val ttl: Duration, val events: Flow<Int>, val collector: FlowCollector<Int>, val createdAt: Instant, val status: SyncState, val bodyStyle: TextStyle, val owner: UserId) {
     companion object {
         const val IS_STRICT: Boolean = true
 
@@ -943,49 +903,7 @@ class KitchenSink(
         seedCache()
     }
 
-    constructor(name: String) : this(
-        isEnabled = true,
-        isVisible = true,
-        flagOverride = null,
-        separator = ',',
-        ratio = 1.0,
-        threshold = null,
-        scale = 1f,
-        retries = DEFAULT_RETRIES,
-        timeoutMs = 30_000L,
-        label = name,
-        name = name,
-        nickname = null,
-        revision = 0u,
-        rawBytes = emptyArray(),
-        ids = emptyList(),
-        counts = emptyList(),
-        tags = DEFAULT_TAGS,
-        optionalTags = null,
-        members = emptyList(),
-        scores = emptyMap(),
-        overrides = mutableListOf(),
-        cache = mutableMapOf(),
-        seen = mutableSetOf(),
-        stream = emptySequence(),
-        unique = emptySet(),
-        onIdle = {},
-        onCount = {},
-        onRetry = null,
-        onValidate = { it.isNotBlank() },
-        payload = Unit,
-        extra = null,
-        amount = BigDecimal.ZERO,
-        accent = Color.Unspecified,
-        gutter = 0.dp,
-        ttl = Duration.ZERO,
-        events = emptyFlow(),
-        collector = FlowCollector {},
-        createdAt = EPOCH,
-        status = SyncState.IDLE,
-        bodyStyle = TextStyle.Default,
-        owner = UserId(""),
-    )
+    constructor(name: String) : this(isEnabled = true, isVisible = true, flagOverride = null, separator = ',', ratio = 1.0, threshold = null, scale = 1f, retries = DEFAULT_RETRIES, timeoutMs = 30_000L, label = name, name = name, nickname = null, revision = 0u, rawBytes = emptyArray(), ids = emptyList(), counts = emptyList(), tags = DEFAULT_TAGS, optionalTags = null, members = emptyList(), scores = emptyMap(), overrides = mutableListOf(), cache = mutableMapOf(), seen = mutableSetOf(), stream = emptySequence(), unique = emptySet(), onIdle = {}, onCount = {}, onRetry = null, onValidate = { it.isNotBlank() }, payload = Unit, extra = null, amount = BigDecimal.ZERO, accent = Color.Unspecified, gutter = 0.dp, ttl = Duration.ZERO, events = emptyFlow(), collector = FlowCollector {}, createdAt = EPOCH, status = SyncState.IDLE, bodyStyle = TextStyle.Default, owner = UserId(""))
 
     val canRetry: Boolean get() = attempts < retries && lastError != null
     val isDirty: Boolean get() = overrides.isNotEmpty()
@@ -1048,9 +966,7 @@ abstract class Repository<T>(protected val cacheKey: String) {
     open fun invalidate() = Unit
 }
 
-class UserRepository(cacheKey: String, private val scope: CoroutineScope) :
-    Repository<UserProfile>(cacheKey),
-    AutoCloseable {
+class UserRepository(cacheKey: String, private val scope: CoroutineScope) : Repository<UserProfile>(cacheKey), AutoCloseable {
     private val _items: MutableStateFlow<List<UserProfile>> = MutableStateFlow(emptyList())
 
     private var refreshJob: Job? = null
@@ -1077,37 +993,14 @@ class UserRepository(cacheKey: String, private val scope: CoroutineScope) :
 }
 
 @Composable
-fun SinkPanel(
-    isEnabled: Boolean,
-    maxLines: Int,
-    title: String,
-    tags: List<String>,
-    accent: Color,
-    gutter: Dp,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    onDismiss: (() -> Unit)? = null,
-    style: TextStyle = TextStyle.Default,
-    content: @Composable () -> Unit = {},
-) {
+fun SinkPanel(isEnabled: Boolean, maxLines: Int, title: String, tags: List<String>, accent: Color, gutter: Dp, modifier: Modifier = Modifier, subtitle: String? = null, onDismiss: (() -> Unit)? = null, style: TextStyle = TextStyle.Default, content: @Composable () -> Unit = {}) {
     val state = rememberSinkPanelState(maxLines = maxLines, title = title)
 
     SinkPanelBody(modifier = modifier, accent = accent, draft = state.draft, enabled = isEnabled, gutter = gutter, onValueChange = state::onTextChanged, style = style, subtitle = subtitle, tags = tags, content = content)
 }
 
 @Composable
-private fun SinkPanelBody(
-    enabled: Boolean,
-    draft: String,
-    subtitle: String?,
-    tags: List<String>,
-    onValueChange: (String) -> Unit,
-    accent: Color,
-    gutter: Dp,
-    style: TextStyle,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit,
-) {
+private fun SinkPanelBody(enabled: Boolean, draft: String, subtitle: String?, tags: List<String>, onValueChange: (String) -> Unit, accent: Color, gutter: Dp, style: TextStyle, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     TODO()
 }
 
