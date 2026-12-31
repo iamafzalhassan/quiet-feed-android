@@ -68,7 +68,7 @@ QuietFeed shares one design system with my other apps: a dark navy-night palette
 - A strict member ordering convention for every Kotlin file: properties sorted by type tier, then type, then name; functions ordered by call order.
 - No comments in source. Names, types and ordering carry the meaning.
 - All user-facing text lives in `strings.xml`.
-- `.editorconfig` configures ktlint's `intellij_idea` style at a 240-column line width for the IDE; no ktlint plugin runs in the build.
+- `.editorconfig` configures ktlint's `intellij_idea` style with no line width limit for the IDE; no ktlint plugin runs in the build.
 
 ## Project structure
 

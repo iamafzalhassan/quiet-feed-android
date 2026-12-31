@@ -40,22 +40,13 @@ class NewVideoNotifier(private val context: Context) {
     }
 
     private fun createChannel() {
-        val channel = NotificationChannelCompat.Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_DEFAULT)
-            .setDescription(context.getString(R.string.notification_channel_description))
-            .setName(context.getString(R.string.notification_channel_name))
-            .build()
+        val channel = NotificationChannelCompat.Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_DEFAULT).setDescription(context.getString(R.string.notification_channel_description)).setName(context.getString(R.string.notification_channel_name)).build()
         manager.createNotificationChannel(channel)
     }
 
     private fun post(upload: ChannelUploads) {
         val count = upload.titles.size
-        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setAutoCancel(true)
-            .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
-            .setColor(ContextCompat.getColor(context, R.color.brand_navy))
-            .setContentIntent(openChannelIntent(upload.channelId))
-            .setContentTitle(upload.channelName)
-            .setSmallIcon(R.drawable.ic_notification)
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID).setAutoCancel(true).setCategory(NotificationCompat.CATEGORY_RECOMMENDATION).setColor(ContextCompat.getColor(context, R.color.brand_navy)).setContentIntent(openChannelIntent(upload.channelId)).setContentTitle(upload.channelName).setSmallIcon(R.drawable.ic_notification)
         if (count == 1) {
             builder.setContentText(upload.titles.first())
         } else {

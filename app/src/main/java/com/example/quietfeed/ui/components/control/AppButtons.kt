@@ -21,20 +21,7 @@ import com.example.quietfeed.ui.theme.AppTextStyles
 fun PrimaryButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier, isEnabled: Boolean = true, isLoading: Boolean = false) {
     val isActive = isEnabled && !isLoading
 
-    Button(
-        modifier = modifier.heightIn(min = AppSpacing.buttonHeight),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = AppColors.primary,
-            contentColor = AppColors.primaryOn,
-            disabledContainerColor = AppColors.surfaceSunken,
-            disabledContentColor = AppColors.textDisabled,
-        ),
-        contentPadding = PaddingValues(horizontal = AppSpacing.lg),
-        elevation = null,
-        enabled = isActive,
-        onClick = onClick,
-        shape = RoundedCornerShape(AppSpacing.radiusButton),
-    ) {
+    Button(modifier = modifier.heightIn(min = AppSpacing.buttonHeight), colors = ButtonDefaults.buttonColors(containerColor = AppColors.primary, contentColor = AppColors.primaryOn, disabledContainerColor = AppColors.surfaceSunken, disabledContentColor = AppColors.textDisabled), contentPadding = PaddingValues(horizontal = AppSpacing.lg), elevation = null, enabled = isActive, onClick = onClick, shape = RoundedCornerShape(AppSpacing.radiusButton)) {
         if (isLoading) {
             ActivityIndicator(color = AppColors.textSecondary)
         } else {
@@ -51,15 +38,7 @@ fun DangerButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifi
 
 @Composable
 private fun OutlinedPillButton(isEnabled: Boolean, label: String, onClick: () -> Unit, accent: Color, modifier: Modifier = Modifier) {
-    OutlinedButton(
-        modifier = modifier.heightIn(min = AppSpacing.buttonHeight),
-        border = BorderStroke(AppSpacing.hairline, if (isEnabled) accent else AppColors.divider),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = accent, disabledContentColor = AppColors.textDisabled),
-        contentPadding = PaddingValues(horizontal = AppSpacing.lg),
-        enabled = isEnabled,
-        onClick = onClick,
-        shape = RoundedCornerShape(AppSpacing.radiusButton),
-    ) {
+    OutlinedButton(modifier = modifier.heightIn(min = AppSpacing.buttonHeight), border = BorderStroke(AppSpacing.hairline, if (isEnabled) accent else AppColors.divider), colors = ButtonDefaults.outlinedButtonColors(contentColor = accent, disabledContentColor = AppColors.textDisabled), contentPadding = PaddingValues(horizontal = AppSpacing.lg), enabled = isEnabled, onClick = onClick, shape = RoundedCornerShape(AppSpacing.radiusButton)) {
         Text(maxLines = 1, overflow = TextOverflow.Ellipsis, style = AppTextStyles.button.copy(color = if (isEnabled) accent else AppColors.textDisabled), text = label)
     }
 }

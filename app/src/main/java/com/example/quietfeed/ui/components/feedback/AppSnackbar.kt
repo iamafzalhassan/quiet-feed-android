@@ -23,13 +23,7 @@ private const val SNACK_MAX_LINES: Int = 2
 
 enum class SnackTone { ERROR, NEUTRAL, SUCCESS }
 
-private data class TonedSnackbarVisuals(
-    override val withDismissAction: Boolean,
-    override val message: String,
-    override val actionLabel: String?,
-    override val duration: SnackbarDuration,
-    val tone: SnackTone,
-) : SnackbarVisuals
+private data class TonedSnackbarVisuals(override val withDismissAction: Boolean, override val message: String, override val actionLabel: String?, override val duration: SnackbarDuration, val tone: SnackTone) : SnackbarVisuals
 
 @Composable
 fun AppSnackbarHost(state: AppSnackbarState, modifier: Modifier = Modifier) {
@@ -45,13 +39,7 @@ fun AppSnackbarHost(state: AppSnackbarState, modifier: Modifier = Modifier) {
             contentColor = AppColors.textPrimary,
             shape = RectangleShape,
         ) {
-            Text(
-                modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.sm).navigationBarsPadding(),
-                maxLines = SNACK_MAX_LINES,
-                overflow = TextOverflow.Ellipsis,
-                style = AppTextStyles.snack,
-                text = data.visuals.message,
-            )
+            Text(modifier = Modifier.fillMaxWidth().padding(vertical = AppSpacing.sm).navigationBarsPadding(), maxLines = SNACK_MAX_LINES, overflow = TextOverflow.Ellipsis, style = AppTextStyles.snack, text = data.visuals.message)
         }
     }
 }

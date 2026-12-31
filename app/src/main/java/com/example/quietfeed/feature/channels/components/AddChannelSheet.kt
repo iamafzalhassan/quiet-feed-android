@@ -26,15 +26,7 @@ import com.example.quietfeed.ui.theme.AppSpacing
 import com.example.quietfeed.ui.theme.AppTextStyles
 
 @Composable
-fun AddChannelSheet(
-    isAdding: Boolean,
-    addedChannelName: String?,
-    onClosed: () -> Unit,
-    onInputChange: () -> Unit,
-    onAdd: (input: String, name: String) -> Unit,
-    addError: AddChannelError?,
-    modifier: Modifier = Modifier,
-) {
+fun AddChannelSheet(isAdding: Boolean, addedChannelName: String?, onClosed: () -> Unit, onInputChange: () -> Unit, onAdd: (input: String, name: String) -> Unit, addError: AddChannelError?, modifier: Modifier = Modifier) {
     var input by rememberSaveable { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     val canAdd = input.isNotBlank() && name.isNotBlank() && !isAdding
@@ -45,14 +37,7 @@ fun AddChannelSheet(
                 sheet.closeThen(onClosed)
             }
         }
-        AppTextField(
-            capitalization = KeyboardCapitalization.Words,
-            isEnabled = !isAdding,
-            label = stringResource(R.string.field_name),
-            maxLength = Channel.MAX_NAME_LENGTH,
-            onValueChange = { value -> name = value },
-            value = name,
-        )
+        AppTextField(capitalization = KeyboardCapitalization.Words, isEnabled = !isAdding, label = stringResource(R.string.field_name), maxLength = Channel.MAX_NAME_LENGTH, onValueChange = { value -> name = value }, value = name)
         Spacer(modifier = Modifier.height(AppSpacing.md))
         AppTextField(
             capitalization = KeyboardCapitalization.None,
@@ -67,13 +52,7 @@ fun AddChannelSheet(
             value = input,
         )
         Spacer(modifier = Modifier.height(AppSpacing.xs))
-        Text(
-            modifier = Modifier.fillMaxWidth(),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            style = if (addError == null) AppTextStyles.listSecondary else AppTextStyles.errorHint,
-            text = stringResource(addError?.messageRes ?: R.string.add_channel_hint),
-        )
+        Text(modifier = Modifier.fillMaxWidth(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = if (addError == null) AppTextStyles.listSecondary else AppTextStyles.errorHint, text = stringResource(addError?.messageRes ?: R.string.add_channel_hint))
         Spacer(modifier = Modifier.height(AppSpacing.lg))
         SheetActions(onDismiss = onClosed, sheet = sheet) {
             PrimaryButton(modifier = Modifier.weight(1f), isEnabled = input.isNotBlank() && name.isNotBlank(), isLoading = isAdding, label = stringResource(R.string.action_add), onClick = { onAdd(input.trim(), name.trim()) })

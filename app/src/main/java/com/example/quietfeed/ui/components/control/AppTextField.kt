@@ -37,33 +37,13 @@ import com.example.quietfeed.ui.theme.AppSpacing
 import com.example.quietfeed.ui.theme.AppTextStyles
 
 @Composable
-fun AppTextField(
-    label: String,
-    value: String,
-    onValueChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    isEnabled: Boolean = true,
-    maxLength: Int = Int.MAX_VALUE,
-    onDone: (() -> Unit)? = null,
-    capitalization: KeyboardCapitalization = KeyboardCapitalization.Sentences,
-    keyboardType: KeyboardType = KeyboardType.Text,
-) {
+fun AppTextField(label: String, value: String, onValueChange: (String) -> Unit, modifier: Modifier = Modifier, isEnabled: Boolean = true, maxLength: Int = Int.MAX_VALUE, onDone: (() -> Unit)? = null, capitalization: KeyboardCapitalization = KeyboardCapitalization.Sentences, keyboardType: KeyboardType = KeyboardType.Text) {
     val focusManager = LocalFocusManager.current
     val focusRequester = remember { FocusRequester() }
     var isFocused by remember { mutableStateOf(false) }
 
     FieldFrame(modifier = modifier, isFocused = isFocused, label = label, onTap = { focusRequester.requestFocus() }) {
-        BasicTextField(
-            modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onFocusChanged { isFocused = it.isFocused },
-            cursorBrush = SolidColor(AppColors.primary),
-            enabled = isEnabled,
-            keyboardActions = KeyboardActions(onDone = { if (onDone == null) focusManager.clearFocus() else onDone() }),
-            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, capitalization = capitalization, imeAction = ImeAction.Done, keyboardType = keyboardType),
-            onValueChange = { text -> onValueChange(text.take(maxLength)) },
-            singleLine = true,
-            textStyle = AppTextStyles.fieldValue.copy(color = if (isEnabled) AppColors.textPrimary else AppColors.textDisabled),
-            value = value,
-        )
+        BasicTextField(modifier = Modifier.fillMaxWidth().focusRequester(focusRequester).onFocusChanged { isFocused = it.isFocused }, cursorBrush = SolidColor(AppColors.primary), enabled = isEnabled, keyboardActions = KeyboardActions(onDone = { if (onDone == null) focusManager.clearFocus() else onDone() }), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, capitalization = capitalization, imeAction = ImeAction.Done, keyboardType = keyboardType), onValueChange = { text -> onValueChange(text.take(maxLength)) }, singleLine = true, textStyle = AppTextStyles.fieldValue.copy(color = if (isEnabled) AppColors.textPrimary else AppColors.textDisabled), value = value)
     }
 }
 
@@ -72,24 +52,9 @@ private fun FieldFrame(label: String, onTap: () -> Unit, modifier: Modifier = Mo
     val currentOnTap by rememberUpdatedState(onTap)
     val shape = RoundedCornerShape(AppSpacing.radiusField)
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = AppSpacing.controlHeight)
-            .clip(shape)
-            .background(color = AppColors.surfaceField, shape = shape)
-            .pointerInput(Unit) { detectTapGestures { currentOnTap() } }
-            .padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    Row(modifier = modifier.fillMaxWidth().defaultMinSize(minHeight = AppSpacing.controlHeight).clip(shape).background(color = AppColors.surfaceField, shape = shape).pointerInput(Unit) { detectTapGestures { currentOnTap() } }.padding(horizontal = AppSpacing.md, vertical = AppSpacing.sm), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-            Text(
-                modifier = Modifier.fillMaxWidth(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                style = AppTextStyles.fieldLabel.copy(color = if (isFocused) AppColors.primary else AppColors.textSecondary),
-                text = label,
-            )
+            Text(modifier = Modifier.fillMaxWidth(), maxLines = 1, overflow = TextOverflow.Ellipsis, style = AppTextStyles.fieldLabel.copy(color = if (isFocused) AppColors.primary else AppColors.textSecondary), text = label)
             content()
         }
     }

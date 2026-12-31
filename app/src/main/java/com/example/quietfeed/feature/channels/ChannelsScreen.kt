@@ -179,12 +179,7 @@ fun ChannelsScreen(onOpenChannel: (String) -> Unit, viewModel: ChannelsViewModel
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 when {
                     state.isLoading -> Unit
-                    state.channels.isEmpty() -> ScreenEmptyState(
-                        modifier = Modifier.fillMaxSize(),
-                        icon = Icons.Outlined.RssFeed,
-                        message = stringResource(R.string.channels_empty_message),
-                        title = stringResource(R.string.channels_empty_title),
-                    ) {
+                    state.channels.isEmpty() -> ScreenEmptyState(modifier = Modifier.fillMaxSize(), icon = Icons.Outlined.RssFeed, message = stringResource(R.string.channels_empty_message), title = stringResource(R.string.channels_empty_title)) {
                         PrimaryButton(modifier = Modifier.fillMaxWidth(), label = stringResource(R.string.action_add_channel), onClick = openAddSheet)
                     }
                     else -> ChannelList(
@@ -295,19 +290,9 @@ private fun ChannelList(selectedChannelId: String?, channels: List<Channel>, onC
     val navigationBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val listState = rememberLazyListState()
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize().fadingEdges(bottomInset = navigationBarBottom, state = listState),
-        contentPadding = PaddingValues(bottom = AppSpacing.xl + navigationBarBottom, end = AppSpacing.screenPadding, start = AppSpacing.screenPadding, top = AppSpacing.lg),
-        state = listState,
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-    ) {
+    LazyColumn(modifier = modifier.fillMaxSize().fadingEdges(bottomInset = navigationBarBottom, state = listState), contentPadding = PaddingValues(bottom = AppSpacing.xl + navigationBarBottom, end = AppSpacing.screenPadding, start = AppSpacing.screenPadding, top = AppSpacing.lg), state = listState, verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
         items(channels) { channel ->
-            AppListTile(
-                isSelected = channel.id == selectedChannelId,
-                onClick = { onClickChannel(channel.id) },
-                onLongClick = { onLongClickChannel(channel.id) },
-                title = channel.name,
-            ) {
+            AppListTile(isSelected = channel.id == selectedChannelId, onClick = { onClickChannel(channel.id) }, onLongClick = { onLongClickChannel(channel.id) }, title = channel.name) {
                 if (channel.hasNewVideos) {
                     NewVideosDot()
                 }

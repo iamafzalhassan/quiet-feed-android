@@ -41,10 +41,6 @@ object ChannelBackup {
     fun encode(channels: List<BackupChannel>): String {
         val entries = JSONArray()
         channels.forEach { channel -> entries.put(JSONObject().put(KEY_ID, channel.id).put(KEY_NAME, channel.name)) }
-        return JSONObject()
-            .put(KEY_APP, FORMAT_NAME)
-            .put(KEY_VERSION, FORMAT_VERSION)
-            .put(KEY_CHANNELS, entries)
-            .toString(2)
+        return JSONObject().put(KEY_APP, FORMAT_NAME).put(KEY_VERSION, FORMAT_VERSION).put(KEY_CHANNELS, entries).toString(2)
     }
 }

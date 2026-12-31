@@ -100,12 +100,4 @@ class FeedSync(private val channelDao: ChannelDao, private val scope: CoroutineS
     }
 }
 
-private fun FeedEntry.toVideoEntity(isShort: Boolean, channelId: String): VideoEntity = VideoEntity(
-    isSeen = false,
-    isShort = isShort,
-    publishedAt = publishedAt.toEpochMilli(),
-    channelId = channelId,
-    title = title,
-    url = link,
-    videoId = videoId,
-)
+private fun FeedEntry.toVideoEntity(isShort: Boolean, channelId: String): VideoEntity = VideoEntity(isSeen = false, isShort = isShort, publishedAt = publishedAt.toEpochMilli(), channelId = channelId, title = title, url = link, videoId = videoId)

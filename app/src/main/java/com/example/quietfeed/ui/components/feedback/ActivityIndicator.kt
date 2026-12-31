@@ -34,12 +34,7 @@ private val tickAlphas: IntArray = intArrayOf(47, 47, 47, 47, 72, 97, 122, 147)
 
 @Composable
 fun ActivityIndicator(modifier: Modifier = Modifier, progress: Float = 1f, color: Color = AppColors.textPrimary) {
-    val position by rememberInfiniteTransition(label = "activityIndicator").animateFloat(
-        animationSpec = infiniteRepeatable(tween(durationMillis = PERIOD_MILLIS, easing = LinearEasing)),
-        initialValue = 0f,
-        label = "activityIndicatorPosition",
-        targetValue = 1f,
-    )
+    val position by rememberInfiniteTransition(label = "activityIndicator").animateFloat(animationSpec = infiniteRepeatable(tween(durationMillis = PERIOD_MILLIS, easing = LinearEasing)), initialValue = 0f, label = "activityIndicatorPosition", targetValue = 1f)
     val isPartial = progress < 1f
     val tickTotal = if (isPartial) ceil(TICK_COUNT * progress.coerceAtLeast(0f)).toInt() else TICK_COUNT
 
@@ -52,12 +47,7 @@ fun ActivityIndicator(modifier: Modifier = Modifier, progress: Float = 1f, color
             val alpha = if (isPartial) PARTIAL_ALPHA else tickAlphas[(index - activeTick).mod(TICK_COUNT)]
 
             rotate(degrees = FULL_TURN / TICK_COUNT * index) {
-                drawRoundRect(
-                    color = color.copy(alpha = alpha / ALPHA_SCALE),
-                    cornerRadius = CornerRadius(tickWidth / 2f),
-                    size = Size(tickWidth, radius * (1f - TICK_INNER_RATIO)),
-                    topLeft = Offset(center.x - tickWidth / 2f, center.y - radius),
-                )
+                drawRoundRect(color = color.copy(alpha = alpha / ALPHA_SCALE), cornerRadius = CornerRadius(tickWidth / 2f), size = Size(tickWidth, radius * (1f - TICK_INNER_RATIO)), topLeft = Offset(center.x - tickWidth / 2f, center.y - radius))
             }
         }
     }

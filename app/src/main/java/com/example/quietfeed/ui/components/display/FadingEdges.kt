@@ -28,22 +28,8 @@ fun Modifier.fadingEdges(bottomInset: Dp, state: ScrollableState): Modifier {
         drawContent()
         val fade = AppSpacing.fadingEdge.toPx()
         val bottom = size.height - bottomInset.toPx()
-        drawRect(
-            blendMode = BlendMode.DstIn,
-            brush = Brush.verticalGradient(0f to Color.Black.copy(alpha = 1f - topFade), 1f to Color.Black, endY = fade, startY = 0f),
-            size = Size(size.width, fade),
-        )
-        drawRect(
-            blendMode = BlendMode.DstIn,
-            brush = Brush.verticalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - bottomFade), endY = bottom, startY = bottom - fade),
-            size = Size(size.width, fade),
-            topLeft = Offset(0f, bottom - fade),
-        )
-        drawRect(
-            blendMode = BlendMode.DstIn,
-            color = Color.Black.copy(alpha = 1f - bottomFade),
-            size = Size(size.width, size.height - bottom),
-            topLeft = Offset(0f, bottom),
-        )
+        drawRect(blendMode = BlendMode.DstIn, brush = Brush.verticalGradient(0f to Color.Black.copy(alpha = 1f - topFade), 1f to Color.Black, endY = fade, startY = 0f), size = Size(size.width, fade))
+        drawRect(blendMode = BlendMode.DstIn, brush = Brush.verticalGradient(0f to Color.Black, 1f to Color.Black.copy(alpha = 1f - bottomFade), endY = bottom, startY = bottom - fade), size = Size(size.width, fade), topLeft = Offset(0f, bottom - fade))
+        drawRect(blendMode = BlendMode.DstIn, color = Color.Black.copy(alpha = 1f - bottomFade), size = Size(size.width, size.height - bottom), topLeft = Offset(0f, bottom))
     }
 }

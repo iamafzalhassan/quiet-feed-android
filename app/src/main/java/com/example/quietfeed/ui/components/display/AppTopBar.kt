@@ -25,24 +25,8 @@ import com.example.quietfeed.ui.theme.AppSpacing
 import com.example.quietfeed.ui.theme.AppTextStyles
 
 @Composable
-fun AppTopBar(
-    title: String,
-    modifier: Modifier = Modifier,
-    backLabel: String = stringResource(R.string.action_back),
-    subtitle: String? = null,
-    onBack: (() -> Unit)? = null,
-    backIcon: ImageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-    actions: @Composable RowScope.() -> Unit = {},
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(AppColors.surfaceBase)
-            .statusBarsPadding()
-            .heightIn(min = AppSpacing.topBarHeight)
-            .padding(end = AppSpacing.xs, start = if (onBack == null) AppSpacing.screenPadding else AppSpacing.xs),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+fun AppTopBar(title: String, modifier: Modifier = Modifier, backLabel: String = stringResource(R.string.action_back), subtitle: String? = null, onBack: (() -> Unit)? = null, backIcon: ImageVector = Icons.AutoMirrored.Outlined.ArrowBack, actions: @Composable RowScope.() -> Unit = {}) {
+    Row(modifier = modifier.fillMaxWidth().background(AppColors.surfaceBase).statusBarsPadding().heightIn(min = AppSpacing.topBarHeight).padding(end = AppSpacing.xs, start = if (onBack == null) AppSpacing.screenPadding else AppSpacing.xs), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
             IconButton(onClick = onBack) {
                 Icon(contentDescription = backLabel, imageVector = backIcon, tint = AppColors.primary)

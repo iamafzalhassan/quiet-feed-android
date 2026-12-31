@@ -14,10 +14,7 @@ private const val USER_AGENT: String = "Mozilla/5.0 (Windows NT 10.0; Win64; x64
 
 class NewPipeDownloader(private val httpClient: OkHttpClient) : Downloader() {
     override fun execute(request: Request): Response {
-        val builder = okhttp3.Request.Builder()
-            .method(request.httpMethod(), request.dataToSend()?.toRequestBody())
-            .url(request.url())
-            .header(HEADER_USER_AGENT, USER_AGENT)
+        val builder = okhttp3.Request.Builder().method(request.httpMethod(), request.dataToSend()?.toRequestBody()).url(request.url()).header(HEADER_USER_AGENT, USER_AGENT)
         request.headers().forEach { (name, values) ->
             builder.removeHeader(name)
             values.forEach { value -> builder.addHeader(name, value) }

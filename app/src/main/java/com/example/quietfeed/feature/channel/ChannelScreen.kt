@@ -85,12 +85,7 @@ fun ChannelScreen(onBack: () -> Unit, viewModel: ChannelViewModel, modifier: Mod
             }
             when {
                 state.isLoading -> Unit
-                state.videos.isEmpty() -> ScreenEmptyState(
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                    icon = Icons.Outlined.VideoLibrary,
-                    message = stringResource(R.string.videos_empty_message),
-                    title = stringResource(R.string.videos_empty_title),
-                )
+                state.videos.isEmpty() -> ScreenEmptyState(modifier = Modifier.weight(1f).fillMaxWidth(), icon = Icons.Outlined.VideoLibrary, message = stringResource(R.string.videos_empty_message), title = stringResource(R.string.videos_empty_title))
                 else -> VideoList(
                     modifier = Modifier.weight(1f),
                     onOpenVideo = { video ->
@@ -125,19 +120,9 @@ private fun VideoList(videos: List<Video>, onOpenVideo: (Video) -> Unit, modifie
     val navigationBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val listState = rememberLazyListState()
 
-    LazyColumn(
-        modifier = modifier.fillMaxSize().fadingEdges(bottomInset = navigationBarBottom, state = listState),
-        contentPadding = PaddingValues(bottom = AppSpacing.xl + navigationBarBottom, end = AppSpacing.screenPadding, start = AppSpacing.screenPadding, top = AppSpacing.lg),
-        state = listState,
-        verticalArrangement = Arrangement.spacedBy(AppSpacing.sm),
-    ) {
+    LazyColumn(modifier = modifier.fillMaxSize().fadingEdges(bottomInset = navigationBarBottom, state = listState), contentPadding = PaddingValues(bottom = AppSpacing.xl + navigationBarBottom, end = AppSpacing.screenPadding, start = AppSpacing.screenPadding, top = AppSpacing.lg), state = listState, verticalArrangement = Arrangement.spacedBy(AppSpacing.sm)) {
         items(videos) { video ->
-            AppListTile(
-                onClick = { onOpenVideo(video) },
-                subtitle = DateFormat.formatShort(video.publishedAt),
-                title = video.title,
-                titleMaxLines = VIDEO_TITLE_MAX_LINES,
-            )
+            AppListTile(onClick = { onOpenVideo(video) }, subtitle = DateFormat.formatShort(video.publishedAt), title = video.title, titleMaxLines = VIDEO_TITLE_MAX_LINES)
         }
     }
 }

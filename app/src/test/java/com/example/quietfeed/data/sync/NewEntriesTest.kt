@@ -25,11 +25,7 @@ class NewEntriesTest {
 
     @Test
     fun newSinceKeepsOnlyVideosPublishedAfterTheChannelWasAdded() {
-        val entries = listOf(
-            entry(id = "before", publishedAt = addedAt.minusSeconds(1)),
-            entry(id = "exactly", publishedAt = addedAt),
-            entry(id = "after", publishedAt = addedAt.plusMillis(1)),
-        )
+        val entries = listOf(entry(id = "before", publishedAt = addedAt.minusSeconds(1)), entry(id = "exactly", publishedAt = addedAt), entry(id = "after", publishedAt = addedAt.plusMillis(1)))
 
         assertEquals(listOf("after"), entries.newSince(addedAtMillis = addedAt.toEpochMilli(), knownIds = emptySet()).map { entry -> entry.videoId })
     }

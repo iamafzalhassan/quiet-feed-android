@@ -24,8 +24,7 @@ class ChannelViewModel(private val channelId: String, channelRepository: Channel
             }
         },
         feedback,
-    ) { name, videos, currentFeedback -> ChannelUiState(isLoading = false, isMissing = name == null, channelName = name.orEmpty(), videos = videos, feedback = currentFeedback) }
-        .stateIn(initialValue = ChannelUiState(), scope = viewModelScope, started = SharingStarted.WhileSubscribed())
+    ) { name, videos, currentFeedback -> ChannelUiState(isLoading = false, isMissing = name == null, channelName = name.orEmpty(), videos = videos, feedback = currentFeedback) }.stateIn(initialValue = ChannelUiState(), scope = viewModelScope, started = SharingStarted.WhileSubscribed())
 
     fun onEvent(event: ChannelEvent) {
         when (event) {

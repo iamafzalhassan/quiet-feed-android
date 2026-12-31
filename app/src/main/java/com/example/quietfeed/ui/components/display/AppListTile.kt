@@ -24,30 +24,10 @@ import com.example.quietfeed.ui.theme.AppSpacing
 import com.example.quietfeed.ui.theme.AppTextStyles
 
 @Composable
-fun AppListTile(
-    title: String,
-    modifier: Modifier = Modifier,
-    isSelected: Boolean = false,
-    titleMaxLines: Int = 1,
-    subtitle: String? = null,
-    onClick: (() -> Unit)? = null,
-    onLongClick: (() -> Unit)? = null,
-    trailing: @Composable RowScope.() -> Unit = {},
-) {
+fun AppListTile(title: String, modifier: Modifier = Modifier, isSelected: Boolean = false, titleMaxLines: Int = 1, subtitle: String? = null, onClick: (() -> Unit)? = null, onLongClick: (() -> Unit)? = null, trailing: @Composable RowScope.() -> Unit = {}) {
     val shape = RoundedCornerShape(AppSpacing.radiusCard)
 
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = AppSpacing.controlHeight)
-            .clip(shape)
-            .background(color = if (isSelected) AppColors.surfaceSunken else AppColors.surfaceCard, shape = shape)
-            .border(border = BorderStroke(AppSpacing.hairline, if (isSelected) AppColors.primary else AppColors.divider), shape = shape)
-            .then(if (onClick == null && onLongClick == null) Modifier else Modifier.combinedClickable(onClick = onClick ?: {}, onLongClick = onLongClick, role = Role.Button))
-            .padding(AppSpacing.cardPadding),
-        horizontalArrangement = Arrangement.spacedBy(AppSpacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    Row(modifier = modifier.fillMaxWidth().defaultMinSize(minHeight = AppSpacing.controlHeight).clip(shape).background(color = if (isSelected) AppColors.surfaceSunken else AppColors.surfaceCard, shape = shape).border(border = BorderStroke(AppSpacing.hairline, if (isSelected) AppColors.primary else AppColors.divider), shape = shape).then(if (onClick == null && onLongClick == null) Modifier else Modifier.combinedClickable(onClick = onClick ?: {}, onLongClick = onLongClick, role = Role.Button)).padding(AppSpacing.cardPadding), horizontalArrangement = Arrangement.spacedBy(AppSpacing.md), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
             Text(maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis, style = AppTextStyles.listPrimary, text = title)
             if (subtitle != null) {

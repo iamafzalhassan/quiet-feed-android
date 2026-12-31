@@ -701,8 +701,11 @@ with the Dart original.
   inferred return type — `job?.cancel()` would return `Unit?`, and `TODO()`
   would return `Nothing`. Those keep a block body.
 - Multi-statement bodies stay expanded.
-- Trailing commas on every multi-line parameter and argument list.
-- Introduce no line break that ktlint would not require at 240 columns (§9).
+- Never break a statement across lines. Every call, parameter list, modifier
+  chain and collection stays on one line, however long it gets. There is no
+  line width limit. A call opens up, with one argument per line, only when an
+  argument is a lambda with a multi-line body.
+- Trailing commas only on the lists that open up.
 
 ## 6. Compose arguments
 
@@ -768,7 +771,7 @@ lists, destructuring order, and state-holder constructor calls follow the
   in the reformat dialog (uncheck *Rearrange entries*).
 - No ktlint Gradle plugin is applied, so nothing enforces formatting in the
   build. `.editorconfig` configures the ktlint style the IDE formats to:
-  signature wrapping at 240 columns, trailing commas, and import order. It does
+  no line width limit, trailing commas, and import order. It does
   not fight this convention. The settings match `Debitter`. The trailing-comma
   keys are required, because the `intellij_idea` style removes trailing commas
   by default, and Composables must be exempt from the lowercase function-name
@@ -782,7 +785,7 @@ indent_size = 4
 insert_final_newline = true
 ktlint_code_style = intellij_idea
 ktlint_function_naming_ignore_when_annotated_with = Composable
-max_line_length = 240
+max_line_length = off
 
 [*.{xml,toml,properties}]
 indent_size = 4

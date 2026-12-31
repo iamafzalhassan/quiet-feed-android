@@ -28,11 +28,7 @@ import com.example.quietfeed.ui.theme.AppTextStyles
 
 @Composable
 fun EmptyState(message: String, title: String, icon: ImageVector, modifier: Modifier = Modifier, action: (@Composable ColumnScope.() -> Unit)? = null) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
+    Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Box(modifier = Modifier.size(AppSpacing.emptyStateIcon).background(color = AppColors.surfaceSunken, shape = CircleShape), contentAlignment = Alignment.Center) {
             Icon(modifier = Modifier.size(AppSpacing.iconEmptyState), contentDescription = null, imageVector = icon, tint = AppColors.textTertiary)
         }
@@ -50,12 +46,6 @@ fun EmptyState(message: String, title: String, icon: ImageVector, modifier: Modi
 @Composable
 fun ScreenEmptyState(message: String, title: String, icon: ImageVector, modifier: Modifier = Modifier, action: (@Composable ColumnScope.() -> Unit)? = null) {
     Box(modifier = modifier.verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
-        EmptyState(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = AppSpacing.screenPadding, vertical = AppSpacing.xl),
-            action = action,
-            icon = icon,
-            message = message,
-            title = title,
-        )
+        EmptyState(modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = AppSpacing.screenPadding, vertical = AppSpacing.xl), action = action, icon = icon, message = message, title = title)
     }
 }

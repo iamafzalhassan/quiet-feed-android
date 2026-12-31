@@ -44,10 +44,7 @@ fun App(openChannelId: String?, onChannelOpened: () -> Unit, graph: AppGraph) {
 
         NavHost(modifier = Modifier.fillMaxSize().background(AppColors.surfaceBase), navController = navController, startDestination = Routes.CHANNELS) {
             composable(Routes.CHANNELS) {
-                ChannelsScreen(
-                    onOpenChannel = { channelId -> navController.navigate(Routes.channel(channelId)) },
-                    viewModel = viewModel { ChannelsViewModel(channelRepository = graph.channelRepository, feedSync = graph.feedSync) },
-                )
+                ChannelsScreen(onOpenChannel = { channelId -> navController.navigate(Routes.channel(channelId)) }, viewModel = viewModel { ChannelsViewModel(channelRepository = graph.channelRepository, feedSync = graph.feedSync) })
             }
             composable(arguments = listOf(navArgument(Routes.ARG_CHANNEL_ID) { type = NavType.StringType }), route = Routes.CHANNEL) { entry ->
                 val channelId = entry.arguments?.getString(Routes.ARG_CHANNEL_ID).orEmpty()
@@ -56,10 +53,7 @@ fun App(openChannelId: String?, onChannelOpened: () -> Unit, graph: AppGraph) {
                     notifier.cancel(channelId)
                 }
 
-                ChannelScreen(
-                    onBack = { navController.popBackStack() },
-                    viewModel = viewModel { ChannelViewModel(channelId = channelId, channelRepository = graph.channelRepository, videoRepository = graph.videoRepository) },
-                )
+                ChannelScreen(onBack = { navController.popBackStack() }, viewModel = viewModel { ChannelViewModel(channelId = channelId, channelRepository = graph.channelRepository, videoRepository = graph.videoRepository) })
             }
         }
 

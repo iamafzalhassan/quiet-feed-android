@@ -20,13 +20,6 @@ fun DottedDivider(modifier: Modifier = Modifier, color: Color = AppColors.divide
     Canvas(modifier = modifier.fillMaxWidth().height(AppSpacing.hairline)) {
         val effect = PathEffect.dashPathEffect(floatArrayOf(DASH_WIDTH * density, DASH_GAP * density), 0f)
 
-        drawLine(
-            cap = StrokeCap.Round,
-            color = color,
-            end = Offset(size.width, size.height / 2f),
-            pathEffect = effect,
-            start = Offset(0f, size.height / 2f),
-            strokeWidth = size.height,
-        )
+        drawLine(cap = StrokeCap.Round, color = color, end = Offset(size.width, size.height / 2f), pathEffect = effect, start = Offset(0f, size.height / 2f), strokeWidth = size.height)
     }
 }
